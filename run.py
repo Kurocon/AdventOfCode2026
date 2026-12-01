@@ -3,7 +3,6 @@ import datetime
 import json
 import shutil
 import sys
-import traceback
 import os
 
 if __name__ == "__main__":
@@ -63,8 +62,8 @@ if __name__ == "__main__":
         else:
             if d == datetime.date.today().day or (len(sys.argv) >= 3 and sys.argv[2] == "create"):
                 # This is today, create it!
-                template_filename = os.path.join(os.path.dirname(__file__), "days/_template.py")
-                newday_filename = os.path.join(os.path.dirname(__file__), "days/day{}.py".format(d))
+                template_filename = Path(__file__).parent / "days/_template.py"
+                newday_filename = Path(__file__).parent / "days/day{}.py".format(d)
                 shutil.copy(template_filename, newday_filename)
                 with open(newday_filename, 'r') as f:
                     lines = f.readlines()
