@@ -4,6 +4,7 @@ import json
 import shutil
 import sys
 import os
+import traceback
 from pathlib import Path
 
 if __name__ == "__main__":
