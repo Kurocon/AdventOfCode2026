@@ -9,7 +9,7 @@ class Point(NamedTuple):
 
 @day(3)
 class Day3(AOCDay):
-    print_debug = "2"
+    print_debug = ""
     test_input = """#######
 #######
 #######
@@ -105,6 +105,7 @@ class Day3(AOCDay):
         yield all_squares
 
     def part2(self, input_data):
+        self.log("This part takes about 20 seconds, please be patient...")
         # Detect squares
         all_squares = 0
         for y in range(self.height):
