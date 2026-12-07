@@ -63,14 +63,7 @@ class Day6(AOCDay):
         return s
 
     def part1(self, input_data):
-        corners = set()
-        walls = set()
-        for k in self.lights_map.keys():
-            num_elems = len(self.lights_map[k])
-            if num_elems == 2:
-                corners.add(k)
-            if num_elems == 3:
-                walls.add(k)
+        corners: set[int] = set(k for k in self.lights_map.keys() if len(self.lights_map[k]) == 2)
 
         # Find paths between all corners
         paths: dict[tuple[int, int], deque[int]] = {}
