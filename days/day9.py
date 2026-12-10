@@ -105,6 +105,16 @@ F...F.
 L..7..
 ......
 ...#..""".split("\n")
+    test_input2 = """..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+..........""".split("\n")
 
     def debug_grid(self):
         max_x = max(self.grid.keys(), key=lambda x: x[0])[0]
@@ -127,7 +137,7 @@ L..7..
         return sum(point.cost() for point in self.grid.values())
 
     def common(self, input_data):
-        #input_data = self.test_input
+        #input_data = self.test_input2
         self.grid: Dict[Tuple[int, int], GridPoint] = {
             (x, y): GridPoint(x, y, GridType.from_string(c))
             for y, line in enumerate(input_data)
